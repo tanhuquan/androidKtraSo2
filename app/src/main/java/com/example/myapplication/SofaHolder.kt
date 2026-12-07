@@ -1,6 +1,7 @@
 package com.example.myapplication
 
 import android.view.View
+import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
@@ -10,6 +11,8 @@ class SofaHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
     val tvName = itemView.findViewById<TextView>(R.id.txtName)
     val tvDes = itemView.findViewById<TextView>(R.id.txtDes)
     val tvPri = itemView.findViewById<TextView>(R.id.txtPrice)
+
+    val btnUpdate = itemView.findViewById<Button>(R.id.btnUpdate)
 }
 
 val iconList = listOf(

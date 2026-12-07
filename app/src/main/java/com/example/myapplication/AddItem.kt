@@ -48,7 +48,7 @@ class AddItem : AppCompatActivity() {
             lifecycleScope.launch {
                 try {
                     val k = withContext(Dispatchers.IO){
-                        val db = Room.databaseBuilder(applicationContext, SofaDB::class.java, "sofa").fallbackToDestructiveMigration(true).build()
+                        val db = Room.databaseBuilder(applicationContext, SofaDB::class.java, "sofa").build()
                         val dao = db.sofaDao()
                         val rs = dao.insert(sofa)
                         db.close()

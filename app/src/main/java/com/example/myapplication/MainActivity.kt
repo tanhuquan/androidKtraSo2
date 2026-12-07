@@ -50,7 +50,7 @@ class MainActivity : AppCompatActivity() {
     private fun loadDataFromDB() {
         lifecycleScope.launch {
             val list = withContext(Dispatchers.IO) {
-                val db = Room.databaseBuilder(applicationContext, SofaDB::class.java, "sofa").fallbackToDestructiveMigration(true).build()
+                val db = Room.databaseBuilder(applicationContext, SofaDB::class.java, "sofa").build()
                 val data = db.sofaDao().getAll()
                 db.close()
                 data

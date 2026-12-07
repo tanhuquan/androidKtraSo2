@@ -45,5 +45,6 @@ class SofaDetail : AppCompatActivity() {
         btnBack.setOnClickListener {
             finish()
         }
+
     }
 }

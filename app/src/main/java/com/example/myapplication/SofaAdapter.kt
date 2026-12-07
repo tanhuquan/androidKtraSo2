@@ -4,9 +4,14 @@ import android.content.Context
 import android.content.Intent
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
+import androidx.room.Room
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.launch
 
-class SofaAdapter(val context: Context) : RecyclerView.Adapter<SofaHolder>(){
+class SofaAdapter(val context: Context) : RecyclerView.Adapter<SofaHolder>() {
 
     override fun onCreateViewHolder(
         parent: ViewGroup,
@@ -34,9 +39,57 @@ class SofaAdapter(val context: Context) : RecyclerView.Adapter<SofaHolder>(){
             }
             context.startActivity(intent)
         }
+        holder.itemView.setOnLongClickListener {
+            val currentPosition = holder.adapterPosition
+            if (currentPosition != RecyclerView.NO_POSITION) {
+                val item = SofaList[currentPosition]
+                SofaList.removeAt(currentPosition)
+                notifyItemRemoved(currentPosition)
+                onDelete(item)
+            }
+            return@setOnLongClickListener true
+        }
+
+        holder.btnUpdate.setOnClickListener {
+            val intent = Intent(context, UpdateActivity::class.java).apply {
+                putExtra("IMG", item.ImageRes)
+                putExtra("NAME", item.Name)
+                putExtra("DES", item.Des)
+                putExtra("PRICE", item.Price)
+            }
+            context.startActivity(intent)
+        }
     }
 
     override fun getItemCount(): Int {
         return SofaList.size
     }
+
+//    fun Ondelete(item: Sofa){
+//        GlobalScope.launch(Dispatchers.IO) {
+//            val db = Room.databaseBuilder(
+//                context,
+//                SofaDB::class.java,
+//                "sofa"
+//            ).build()
+//
+//            db.sofaDao().delete(item)
+//            db.close()
+//        }
+//}
+
+    fun onDelete(item: SofaDic) {
+        GlobalScope.launch(Dispatchers.IO) {
+            val db = Room.databaseBuilder(
+                context,
+                SofaDB::class.java,
+                "sofa"
+            ).build()
+
+            val sofa = Sofa(item.Name, item.Des, item.Price, item.ImageRes)
+            db.sofaDao().delete(sofa)
+            db.close()
+        }
+    }
 }
+
